@@ -1,0 +1,24 @@
+from fastapi import HTTPException
+from sqlalchemy.exc import IntegrityError
+from .authprotection1 import generate_hashedpassword
+from ..Orms.Users import users,patients
+
+def add_hashedpass(data,session):
+    try:
+        hasedpw=generate_hashedpassword(data.password_hash)
+        data.password_hash=hasedpw
+        finaldata=users(**data.model_dump(),role="doctor")
+        session.add(finaldata)
+        session.flush()
+        datax={"user_id":finaldata.id,"name":finaldata.Name}
+        work=patients(**datax)
+        session.add(work)
+        session.commit()
+        return "ADDED SUCCESSFULLY"
+    except IntegrityError:
+        session.rollback()
+        raise HTTPException(409,detail="USER NAME ALREADY EXISTS")
+    except Exception as e:
+        session.rollback()
+        raise HTTPException(500,detail="COULD NOT CREATE ACC")
+

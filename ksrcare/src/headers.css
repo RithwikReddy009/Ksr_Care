@@ -1,0 +1,58 @@
+.Header{
+    color:#0F766E;
+    display:flex;
+
+    gap:20px;
+    padding: 0 30px
+}
+#username{
+    margin-left:800px;
+}
+
+.TextClass{
+    color:black;
+    background-color:darkcyan;
+    padding:10px;
+}
+/*FORMSS*/
+.forms{
+    background-color:white;
+    padding:50px;
+    border:2px solid black;
+
+
+.mainform{
+    display:flex;
+    gap:50px;
+}
+
+
+}
+.labelclass{
+    color:black;
+    font-size:20px;
+    display:flex;
+    gap:220px;
+    margin-left:100px;
+}
+.inputform{
+    display:grid;
+    grid-template-columns:3fr;
+ width:300px;
+    height:40px;
+    font-size:20px;
+    border-radius:10px;
+
+}
+
+.button{
+    width:200px;
+    height:40px;
+    border:0px solid black;
+    border-radius:10px;
+    background-color:#0F766E;
+    font-size:15px;
+ }
+.DoctorsMain{
+     padding:50px;
+}
