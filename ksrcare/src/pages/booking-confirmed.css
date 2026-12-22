@@ -1,0 +1,113 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap");
+
+.bookingConfirmedPage{
+    min-height:100vh;
+    background:#F5F7F6;
+    color:#173431;
+    font-family:"Manrope","Segoe UI",sans-serif;
+}
+
+.bookingConfirmedMain{
+    min-height:calc(100vh - 88px);
+    display:grid;
+    place-items:center;
+    box-sizing:border-box;
+    padding:48px 24px;
+}
+
+.bookingConfirmedCard{
+    width:min(560px,100%);
+    min-height:400px;
+    box-sizing:border-box;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    border:1px solid #DEE7E4;
+    border-radius:20px;
+    background:#FFFFFF;
+    padding:48px;
+    box-shadow:0 16px 44px rgba(28,73,67,.08);
+    text-align:center;
+}
+
+.bookingConfirmedIcon{
+    width:76px;
+    height:76px;
+    display:grid;
+    place-items:center;
+    margin-bottom:22px;
+    border-radius:50%;
+    background:#DCF1EE;
+    color:#11766D;
+    font-size:38px;
+    font-weight:500;
+}
+
+.bookingConfirmedEyebrow{
+    margin:0 0 10px;
+    color:#7A918C;
+    font-size:11px;
+    font-weight:850;
+    letter-spacing:1.8px;
+}
+
+.bookingConfirmedCard h1{
+    margin:0 0 10px;
+    color:#173431;
+    font-size:34px;
+    line-height:1.15;
+    letter-spacing:-1.2px;
+}
+
+.bookingConfirmedText{
+    margin:0;
+    color:#70827E;
+    font-size:15px;
+}
+
+.bookingConfirmedActions{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    margin-top:30px;
+}
+
+.viewBookingsButton,
+.findAnotherButton{
+    height:48px;
+    border-radius:9px;
+    padding:0 18px;
+    font:800 13px "Manrope","Segoe UI",sans-serif;
+    cursor:pointer;
+}
+
+.viewBookingsButton{
+    border:0;
+    background:#11766D;
+    color:#FFFFFF;
+}
+
+.findAnotherButton{
+    border:1px solid #C9D7D3;
+    background:#FFFFFF;
+    color:#29443F;
+}
+
+@media (max-width:620px){
+    .bookingConfirmedMain{
+        min-height:calc(100vh - 72px);
+        padding:24px 12px;
+    }
+    .bookingConfirmedCard{
+        min-height:360px;
+        padding:32px 20px;
+    }
+    .bookingConfirmedCard h1{
+        font-size:28px;
+    }
+    .bookingConfirmedActions{
+        flex-direction:column;
+    }
+}

@@ -1,8 +1,9 @@
 
-
-from rich import pretty
 from sqlalchemy.orm import DeclarativeBase
-from sqlalchemy import String, Integer, Column, Enum, Boolean,Time,Date,DateTime
+from sqlalchemy import (
+    String, Integer, Column, Enum, Boolean, Time, Date, DateTime,
+    UniqueConstraint, ForeignKey,
+)
 
 from ...get_session import engine
 class Base(DeclarativeBase):
@@ -23,12 +24,12 @@ class users(Base):
 class areas(Base):
     __tablename__ ="areas"
     id=Column(Integer,primary_key=True)
-    areaname=Column(String(60))
+    areaname=Column(String(60),nullable=False,unique=True)
 
 class doctors(Base):
     __tablename__="doctors"
     id=Column(Integer,primary_key=True)
-    user_id=Column(Integer,unique=True,nullable=False)
+    user_id=Column(Integer,ForeignKey("users.id",ondelete="CASCADE"),unique=True,nullable=False)
     name=Column(String(60),nullable=False)
     specialty=Column(String(60),nullable=False)
     is_active=Column(Boolean)
@@ -37,34 +38,30 @@ class doctors(Base):
 class working_hours(Base):
     __tablename__ ="working_hours"
     id=Column(Integer,primary_key=True,autoincrement=True)
-    doctor_id=Column(Integer)
-    area_id=Column(Integer)
-    work_date=Column(Date)
-    start_time=Column(Time)
-    end_time=Column(Time)
+    doctor_id=Column(Integer,ForeignKey("doctors.id",ondelete="CASCADE"),nullable=False)
+    area_id=Column(Integer,ForeignKey("areas.id",ondelete="SET NULL"))
+    work_date=Column(Date,nullable=False)
+    start_time=Column(Time,nullable=False)
+    end_time=Column(Time,nullable=False)
 
 class patients(Base):
     __tablename__="patients"
     id = Column(Integer, primary_key=True, autoincrement=True)
-    user_id=Column(Integer)
-    name=Column(String(60))
+    user_id=Column(Integer,ForeignKey("users.id",ondelete="CASCADE"),unique=True,nullable=False)
+    name=Column(String(60),nullable=False)
 
 class doctor_areas(Base):
     __tablename__="doctor_areas"
-    doctor_id=Column(Integer, primary_key=True)
-    area_id=Column(Integer, primary_key=True)
+    doctor_id=Column(Integer,ForeignKey("doctors.id",ondelete="CASCADE"),primary_key=True)
+    area_id=Column(Integer,ForeignKey("areas.id",ondelete="CASCADE"),primary_key=True)
 
 
 class appointments(Base):
     __tablename__="appointments"
+    __table_args__=(UniqueConstraint("doctor_id","starts_at",name="uq_doctor_appointment_slot"),)
     id = Column(Integer, primary_key=True, autoincrement=True)
-    patient_id=Column(Integer)
-    doctor_id=Column(Integer)
-    starts_at=Column(DateTime)
-
-
-
-
-
-Base.metadata.create_all(bind=engine)
+    patient_id=Column(Integer,ForeignKey("patients.id",ondelete="CASCADE"),nullable=False)
+    doctor_id=Column(Integer,ForeignKey("doctors.id",ondelete="RESTRICT"),nullable=False)
+    starts_at=Column(DateTime,nullable=False)
+    reason=Column(String(500),nullable=False,default="")
 

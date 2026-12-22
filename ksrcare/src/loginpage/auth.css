@@ -1,0 +1,297 @@
+.authPage{
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:minmax(340px,44%) 1fr;
+    background:#F7F9F8;
+    color:#12312F;
+    font-family:Manrope,Inter,"Segoe UI",sans-serif;
+}
+
+.authBrand{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    padding:32px 48px;
+    overflow:hidden;
+    background:
+        radial-gradient(circle at 82% 72%,rgba(153,246,228,.42),transparent 24%),
+        linear-gradient(145deg,#0F766E 0%,#0B5D58 58%,#12312F 100%);
+    color:#FFFFFF;
+}
+
+.authBrand::after{
+    content:"";
+    position:absolute;
+    width:520px;
+    height:520px;
+    right:-260px;
+    bottom:-300px;
+    border:1px solid rgba(255,255,255,.16);
+    border-radius:50%;
+    box-shadow:0 0 0 42px rgba(255,255,255,.025),0 0 0 84px rgba(255,255,255,.018);
+}
+
+.authLogo{
+    position:relative;
+    z-index:1;
+    color:#FFFFFF;
+    font-size:26px;
+    font-weight:850;
+    letter-spacing:-.7px;
+    text-decoration:none;
+}
+
+.authBrandContent{
+    position:relative;
+    z-index:1;
+    max-width:520px;
+    margin:auto 0;
+    padding-bottom:20px;
+}
+
+.authBrandContent h1{
+    margin:12px 0 20px;
+    max-width:520px;
+    font-size:clamp(46px,5vw,74px);
+    line-height:.98;
+    letter-spacing:-3px;
+}
+
+.authBrandDescription{
+    max-width:440px;
+    color:#D8F4EF;
+    font-size:18px;
+    line-height:1.7;
+}
+
+.authRoleCards{
+    display:grid;
+    gap:10px;
+    margin-top:30px;
+}
+
+.authRoleCard{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    min-height:78px;
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:15px;
+    padding:12px 16px;
+    background:rgba(255,255,255,.09);
+    color:#FFFFFF;
+    text-decoration:none;
+    transition:background .15s,border-color .15s,transform .15s;
+}
+
+.authRoleCard:hover,
+.authRoleCardActive{
+    border-color:rgba(255,255,255,.28);
+    background:rgba(255,255,255,.16);
+    transform:translateX(3px);
+}
+
+.authRoleIcon{
+    width:44px;
+    height:44px;
+    display:grid;
+    flex:none;
+    place-items:center;
+    border-radius:12px;
+    background:#0E8A7E;
+    color:#FFFFFF;
+    font-size:18px;
+    font-weight:850;
+}
+
+.authRoleIcon-doctor{
+    background:#4D5ED7;
+}
+
+.authRoleIcon-admin{
+    background:#8A3B83;
+}
+
+.authRoleText{
+    display:grid;
+    gap:4px;
+}
+
+.authRoleText strong{
+    font-size:15px;
+}
+
+.authRoleText small{
+    color:#D5E6E3;
+    font-size:12px;
+    line-height:1.4;
+}
+
+.authEyebrow{
+    margin:0;
+    color:#65BFB3;
+    font-size:12px;
+    font-weight:850;
+    letter-spacing:1.8px;
+    text-transform:uppercase;
+}
+
+.authBrand .authEyebrow{
+    color:#A7E8DD;
+}
+
+.authFormPanel{
+    display:grid;
+    place-items:center;
+    padding:40px;
+}
+
+.authFormCard{
+    width:min(440px,100%);
+}
+
+.authFormCard h2{
+    margin:10px 0 8px;
+    color:#102F2C;
+    font-size:42px;
+    letter-spacing:-1.8px;
+}
+
+.authDescription{
+    margin:0 0 32px;
+    color:#667875;
+    line-height:1.6;
+}
+
+.authFormCard form{
+    display:flex;
+    flex-direction:column;
+}
+
+.authFormCard label{
+    margin:18px 0 8px;
+    color:#294440;
+    font-size:14px;
+    font-weight:800;
+}
+
+.authFormCard input{
+    height:52px;
+    box-sizing:border-box;
+    border:1px solid #CBD5D2;
+    border-radius:10px;
+    background:#FFFFFF;
+    padding:0 16px;
+    color:#173633;
+    font:inherit;
+    outline:none;
+    transition:border-color .15s,box-shadow .15s;
+}
+
+.authFormCard input:focus{
+    border-color:#16877B;
+    box-shadow:0 0 0 4px rgba(22,135,123,.11);
+}
+
+.authSubmit{
+    height:54px;
+    margin-top:28px;
+    border:0;
+    border-radius:10px;
+    display:grid;
+    place-items:center;
+    background:#11776D;
+    color:#FFFFFF;
+    font:800 15px Manrope,Inter,"Segoe UI",sans-serif;
+    text-decoration:none;
+    cursor:pointer;
+    box-shadow:0 10px 24px rgba(15,118,110,.16);
+}
+
+.authSubmit:hover{
+    background:#0B655D;
+}
+
+.authSubmit:disabled{
+    cursor:not-allowed;
+    opacity:.65;
+}
+
+.authSwitch{
+    margin-top:24px;
+    text-align:center;
+    color:#667875;
+}
+
+.authSwitch a{
+    color:#11776D;
+    font-weight:800;
+}
+
+.authFormCard .authSwitch{
+    line-height:1.6;
+}
+
+.authError{
+    margin:14px 0 0;
+    color:#B42318;
+    font-size:14px;
+}
+
+.signupSuccess{
+    text-align:center;
+}
+
+.signupSuccess .authSubmit{
+    margin-top:28px;
+}
+
+.signupSuccess h2{
+    margin-bottom:10px;
+}
+
+.signupSuccess p:not(.authEyebrow){
+    color:#667875;
+}
+
+.successIcon{
+    width:64px;
+    height:64px;
+    margin:0 auto 20px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:#DCF4EF;
+    color:#11776D;
+    font-size:30px;
+    font-weight:900;
+}
+
+@media (max-width:850px){
+    .authPage{
+        grid-template-columns:1fr;
+    }
+    .authBrand{
+        min-height:230px;
+        padding:24px;
+    }
+    .authBrandContent{
+        margin:42px 0 0;
+    }
+    .authBrandContent h1{
+        font-size:42px;
+    }
+    .authBrandDescription{
+        display:block;
+        font-size:15px;
+    }
+    .authRoleCards{
+        grid-template-columns:1fr;
+        margin-top:22px;
+    }
+    .authFormPanel{
+        align-items:start;
+        padding:36px 24px;
+    }
+}

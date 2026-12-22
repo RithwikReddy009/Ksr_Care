@@ -1,0 +1,425 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap");
+
+.slotPage{
+    min-height:100vh;
+    background:#F5F7F6;
+    color:#173431;
+    font-family:"Manrope","Segoe UI",sans-serif;
+}
+
+.slotMain{
+    width:min(1180px,calc(100% - 48px));
+    margin:0 auto;
+    padding:28px 0 64px;
+}
+
+.slotTopbar{
+    min-height:44px;
+    display:flex;
+    align-items:center;
+    margin-bottom:24px;
+}
+
+.slotBack{
+    border:0;
+    background:transparent;
+    color:#526B67;
+    font:800 14px "Manrope","Segoe UI",sans-serif;
+    cursor:pointer;
+}
+
+.slotBack span{
+    margin-left:4px;
+}
+
+.slotSteps{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin:0 auto;
+    color:#8A9A96;
+    font-size:13px;
+    font-weight:700;
+}
+
+.slotSteps strong{
+    color:#11766D;
+}
+
+.slotSteps i{
+    width:38px;
+    height:1px;
+    background:#D5DFDC;
+}
+
+.slotLayout{
+    display:grid;
+    grid-template-columns:220px minmax(420px,1fr) 280px;
+    gap:18px;
+    align-items:start;
+}
+
+.slotDoctorCard,
+.slotPickerCard,
+.bookingSummaryCard{
+    border:1px solid #DEE7E4;
+    border-radius:16px;
+    background:#FFFFFF;
+    box-shadow:0 10px 30px rgba(28,73,67,.06);
+}
+
+.slotDoctorCard{
+    min-height:254px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:28px 20px;
+    text-align:center;
+}
+
+.slotDoctorAvatar,
+.bookingMiniAvatar{
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:#DCF1EE;
+    color:#13786F;
+    font-weight:850;
+}
+
+.slotDoctorAvatar{
+    width:74px;
+    height:74px;
+    margin-bottom:16px;
+    font-size:22px;
+}
+
+.slotDoctorCard h1{
+    margin:0 0 5px;
+    color:#173431;
+    font-size:19px;
+    letter-spacing:-.3px;
+}
+
+.slotDoctorCard p{
+    margin:0;
+    color:#6E817D;
+    font-size:13px;
+}
+
+.slotLocations{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:6px;
+    margin-top:16px;
+}
+
+.slotLocations span{
+    border-radius:999px;
+    background:#EDF3F1;
+    padding:5px 9px;
+    color:#58706B;
+    font-size:11px;
+    font-weight:800;
+}
+
+.slotPickerCard{
+    min-height:410px;
+    padding:26px;
+}
+
+.slotPickerHeader{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.slotPickerHeader>div>p{
+    margin:0 0 5px;
+    color:#728681;
+    font-size:12px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.slotPickerHeader h2{
+    margin:0;
+    color:#173431;
+    font-size:21px;
+}
+
+.dateControl{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    color:#728681;
+    font-size:11px;
+    font-weight:800;
+}
+
+.dateControl input{
+    height:42px;
+    border:1px solid #CCD8D5;
+    border-radius:8px;
+    background:#FFFFFF;
+    color:#173431;
+    padding:0 10px;
+    font:700 13px "Manrope","Segoe UI",sans-serif;
+}
+
+.slotLegend{
+    display:flex;
+    gap:16px;
+    margin:22px 0 16px;
+    color:#728681;
+    font-size:12px;
+    font-weight:700;
+}
+
+.slotLegend span{
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+.slotLegend i{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+}
+
+.openDot{background:#FFFFFF;border:1.5px solid #AEBFBB}
+.selectedDot{background:#11766D}
+.bookedDot{background:#DFE5E3}
+
+.slotGrid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(95px,1fr));
+    gap:10px;
+}
+
+.slotButton{
+    height:48px;
+    border:1px solid #BFCBC8;
+    border-radius:8px;
+    background:#FFFFFF;
+    color:#27443F;
+    font:800 13px "Manrope","Segoe UI",sans-serif;
+    cursor:pointer;
+}
+
+.slotButton:hover:not(:disabled){
+    border-color:#11766D;
+}
+
+.slotButton.selected{
+    border-color:#11766D;
+    background:#11766D;
+    color:#FFFFFF;
+}
+
+.slotButton.booked{
+    border-color:#EDF1F0;
+    background:#EEF2F1;
+    color:#A7B3B0;
+    cursor:not-allowed;
+}
+
+.slotEmpty,
+.slotLoading{
+    min-height:210px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    border:1px dashed #CBD8D5;
+    border-radius:12px;
+    color:#6E817D;
+    text-align:center;
+}
+
+.slotEmpty strong{
+    color:#29443F;
+    margin-bottom:6px;
+}
+
+.slotEmpty span{
+    max-width:280px;
+    font-size:13px;
+}
+
+.slotError{
+    margin:14px 0 0;
+    color:#B42318;
+    font-size:13px;
+}
+
+.bookingSummaryCard{
+    padding:24px 20px 18px;
+}
+
+.bookingSummaryEyebrow{
+    margin:0 0 18px;
+    color:#748782;
+    font-size:11px;
+    font-weight:850;
+    letter-spacing:1.4px;
+}
+
+.bookingDoctor{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:20px;
+    padding-bottom:18px;
+    border-bottom:1px solid #EDF1F0;
+}
+
+.bookingMiniAvatar{
+    width:42px;
+    height:42px;
+    flex:none;
+    font-size:12px;
+}
+
+.bookingDoctor strong,
+.bookingDoctor span{
+    display:block;
+}
+
+.bookingDoctor strong{
+    color:#173431;
+    font-size:14px;
+}
+
+.bookingDoctor span{
+    color:#7A8C88;
+    font-size:12px;
+}
+
+.bookingDetail{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    margin-top:14px;
+}
+
+.bookingDetail span{
+    color:#84938F;
+    font-size:11px;
+    font-weight:800;
+    text-transform:uppercase;
+}
+
+.bookingDetail strong{
+    color:#29443F;
+    font-size:13px;
+    line-height:1.45;
+}
+
+.bookingReason{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    margin-top:16px;
+}
+
+.bookingReason>span{
+    color:#84938F;
+    font-size:11px;
+    font-weight:800;
+    text-transform:uppercase;
+}
+
+.bookingReason textarea{
+    width:100%;
+    min-height:78px;
+    box-sizing:border-box;
+    resize:vertical;
+    border:1px solid #C9D7D3;
+    border-radius:8px;
+    background:#FFFFFF;
+    color:#29443F;
+    padding:10px;
+    font:600 12px "Manrope","Segoe UI",sans-serif;
+    outline:none;
+}
+
+.bookingReason textarea:focus{
+    border-color:#11766D;
+    box-shadow:0 0 0 3px rgba(17,118,109,.10);
+}
+
+.bookingReason small{
+    align-self:flex-end;
+    color:#9AA8A4;
+    font-size:10px;
+}
+
+.confirmBookingButton{
+    width:100%;
+    height:48px;
+    margin-top:22px;
+    border:0;
+    border-radius:9px;
+    background:#11766D;
+    color:#FFFFFF;
+    font:800 13px "Manrope","Segoe UI",sans-serif;
+    cursor:pointer;
+}
+
+.confirmBookingButton:disabled{
+    background:#C8D3D0;
+    cursor:not-allowed;
+}
+
+.bookingHint{
+    margin:12px 0 0;
+    color:#879792;
+    font-size:11px;
+    line-height:1.5;
+    text-align:center;
+}
+
+@media (max-width:980px){
+    .slotLayout{
+        grid-template-columns:180px 1fr;
+    }
+    .bookingSummaryCard{
+        grid-column:1/-1;
+    }
+}
+
+@media (max-width:700px){
+    .slotMain{
+        width:calc(100% - 24px);
+    }
+    .slotSteps{
+        display:none;
+    }
+    .slotLayout{
+        grid-template-columns:1fr;
+    }
+    .slotDoctorCard{
+        min-height:0;
+        flex-direction:row;
+        text-align:left;
+    }
+    .slotDoctorAvatar{
+        width:58px;
+        height:58px;
+        margin:0 12px 0 0;
+    }
+    .slotLocations{
+        margin:0 0 0 auto;
+    }
+    .slotPickerHeader{
+        flex-direction:column;
+    }
+    .slotGrid{
+        grid-template-columns:repeat(2,minmax(100px,1fr));
+    }
+}

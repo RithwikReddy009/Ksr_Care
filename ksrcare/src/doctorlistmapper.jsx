@@ -7,6 +7,7 @@ function CardGiverDoctor({doctors}){
                {
                doctors.map((doctors)=>(
                <Doctorgrids key={doctors.id}
+                   id={doctors.id}
                    name={doctors.name} speciality={doctors.specialty} city={doctors.location}/>
                    ))}
 
@@ -20,14 +21,14 @@ function CardGiverDoctor({doctors}){
 
 function Get_speciality({doctors}){
 
+    const specialties=[...new Set(doctors.map((doctor)=>doctor.specialty))]
+
     return (
-<div>
-        {doctors.map(
-            (doctor)=>(
-                <GetSpecialitype key={doctor.id} speciality={doctor.specialty}/>))}
-
-
-     </div>
+<>
+        {specialties.map((specialty)=>(
+            <GetSpecialitype key={specialty} speciality={specialty}/>
+        ))}
+</>
 
 )
 }
@@ -36,14 +37,14 @@ function Get_speciality({doctors}){
 
 function Locationgiver({doctors}){
 
+    const locations=[...new Set(doctors.map((doctor)=>doctor.location))]
+
     return (
-           <div>
-        {
-            doctors.map((doctor)=>(
-                <Getalllocations location={doctor.location}/>
-            ))
-        }
-        </div>
+<>
+        {locations.map((location)=>(
+            <Getalllocations key={location} location={location}/>
+        ))}
+</>
 
 
 

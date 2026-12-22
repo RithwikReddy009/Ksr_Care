@@ -10,7 +10,7 @@ def verifiypassword(current_pass,hashedPassword):
 
 def generate_hashedpassword(plainpass:str):
     hashwedpw=hashpw(plainpass.encode(),gensalt())
-    return hashwedpw
+    return hashwedpw.decode("UTF-8")
 
 
 

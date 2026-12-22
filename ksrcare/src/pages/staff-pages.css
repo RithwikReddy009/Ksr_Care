@@ -1,0 +1,392 @@
+.staffPage{
+    min-height:100vh;
+    background:#F4F7F6;
+    color:#173431;
+    font-family:Manrope,Inter,"Segoe UI",sans-serif;
+}
+
+.staffMain{
+    width:min(1040px,100%);
+    margin:0 auto;
+    padding:48px 28px 72px;
+}
+
+.staffIntro{
+    max-width:700px;
+    margin-bottom:28px;
+}
+
+.staffEyebrow{
+    margin:0 0 10px;
+    color:#11776D;
+    font-size:12px;
+    font-weight:850;
+    letter-spacing:1.6px;
+}
+
+.staffIntro h1{
+    margin:0;
+    color:#12312F;
+    font-size:clamp(34px,5vw,48px);
+    letter-spacing:-1.8px;
+}
+
+.staffIntro>p:last-child{
+    margin:12px 0 0;
+    color:#647773;
+    font-size:16px;
+    line-height:1.6;
+}
+
+.staffCard{
+    border:1px solid #E1E9E6;
+    border-radius:18px;
+    background:#FFFFFF;
+    padding:32px;
+    box-shadow:0 14px 40px rgba(22,52,48,.06);
+}
+
+.staffFormGrid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:20px;
+}
+
+.staffForm label{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    color:#294440;
+    font-size:14px;
+    font-weight:800;
+}
+
+.staffForm input,
+.staffForm textarea{
+    width:100%;
+    box-sizing:border-box;
+    border:1px solid #CBD5D2;
+    border-radius:10px;
+    background:#FFFFFF;
+    padding:13px 14px;
+    color:#173633;
+    font:inherit;
+    font-weight:500;
+    outline:none;
+}
+
+.staffForm input:focus,
+.staffForm textarea:focus{
+    border-color:#16877B;
+    box-shadow:0 0 0 4px rgba(22,135,123,.11);
+}
+
+.staffForm textarea{
+    resize:vertical;
+}
+
+.staffForm label small{
+    color:#6B7E79;
+    font-size:12px;
+    font-weight:500;
+    line-height:1.5;
+}
+
+.staffFullWidth{
+    grid-column:1/-1;
+}
+
+.staffSubmit{
+    min-height:50px;
+    margin-top:26px;
+    border:0;
+    border-radius:10px;
+    padding:0 22px;
+    background:#11776D;
+    color:#FFFFFF;
+    font:800 15px Manrope,Inter,"Segoe UI",sans-serif;
+    cursor:pointer;
+}
+
+.staffSubmit:hover{
+    background:#0B655D;
+}
+
+.staffSubmit:disabled{
+    cursor:wait;
+    opacity:.7;
+}
+
+.staffError,
+.staffSuccess{
+    margin:18px 0 0;
+    font-size:14px;
+    line-height:1.5;
+}
+
+.staffError{
+    color:#B42318;
+}
+
+.staffSuccess{
+    color:#11776D;
+    font-weight:800;
+}
+
+.staffAppointments{
+    display:grid;
+    gap:14px;
+}
+
+.staffAppointment,
+.staffNotice{
+    border:1px solid #E1E9E6;
+    border-radius:14px;
+    background:#FFFFFF;
+    padding:22px 24px;
+}
+
+.staffAppointment{
+    display:grid;
+    grid-template-columns:110px 1fr;
+    align-items:start;
+    gap:20px;
+}
+
+.staffAppointment time{
+    color:#11776D;
+    font-size:17px;
+    font-weight:850;
+}
+
+.staffAppointment h2{
+    margin:0 0 8px;
+    color:#173431;
+    font-size:18px;
+}
+
+.staffAppointment p{
+    margin:0;
+    color:#647773;
+    line-height:1.6;
+    white-space:pre-wrap;
+}
+
+.staffNotice{
+    margin:0;
+    color:#647773;
+    line-height:1.6;
+}
+
+.staffSecondaryLink{
+    display:inline-flex;
+    margin-top:18px;
+    border-radius:9px;
+    padding:11px 15px;
+    background:#E5F1EF;
+    color:#11776D;
+    font-size:14px;
+    font-weight:850;
+    text-decoration:none;
+}
+
+.staffSecondaryLink:hover{
+    background:#D7EAE6;
+}
+
+.staffDoctorList{
+    display:grid;
+    gap:12px;
+}
+
+.staffDoctorRow{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    border:1px solid #E1E9E6;
+    border-radius:14px;
+    background:#FFFFFF;
+    padding:20px 24px;
+}
+
+.staffDoctorInactive{
+    background:#F8FAF9;
+}
+
+.staffDoctorInfo{
+    min-width:0;
+}
+
+.staffDoctorTitle{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+.staffDoctorTitle h2{
+    margin:0;
+    color:#173431;
+    font-size:18px;
+}
+
+.staffDoctorStatus{
+    border-radius:999px;
+    padding:5px 10px;
+    background:#DCF4EF;
+    color:#11776D;
+    font-size:11px;
+    font-weight:850;
+    text-transform:uppercase;
+}
+
+.staffDoctorStatusInactive{
+    background:#E8ECEB;
+    color:#697773;
+}
+
+.staffDoctorInfo>p{
+    margin:8px 0 5px;
+    color:#647773;
+}
+
+.staffDoctorInfo>small{
+    color:#7C8B87;
+    font-size:12px;
+}
+
+.staffDeactivateButton,
+.staffActivateButton,
+.staffCancelButton{
+    min-height:42px;
+    flex:none;
+    border:1px solid #B42318;
+    border-radius:9px;
+    padding:0 15px;
+    background:#FFFFFF;
+    color:#B42318;
+    font:800 13px Manrope,Inter,"Segoe UI",sans-serif;
+    cursor:pointer;
+}
+
+.staffDeactivateButton:hover:not(:disabled){
+    background:#FFF1F0;
+}
+
+.staffActivateButton{
+    border-color:#11776D;
+    background:#11776D;
+    color:#FFFFFF;
+}
+
+.staffActivateButton:hover:not(:disabled){
+    background:#0B655D;
+}
+
+.staffDeactivateButton:disabled,
+.staffActivateButton:disabled,
+.staffCancelButton:disabled{
+    cursor:not-allowed;
+    opacity:.55;
+}
+
+.staffRemovalPanel{
+    margin-top:24px;
+}
+
+.staffRemovalPanel h2{
+    margin:0;
+    color:#173431;
+    font-size:24px;
+}
+
+.staffRemovalDescription{
+    color:#647773;
+    line-height:1.6;
+}
+
+.staffReassignmentList{
+    display:grid;
+    gap:12px;
+    margin-top:18px;
+}
+
+.staffReassignment{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(200px,300px);
+    align-items:center;
+    gap:18px;
+    border:1px solid #E1E9E6;
+    border-radius:12px;
+    padding:16px;
+}
+
+.staffReassignment>span{
+    display:grid;
+    gap:5px;
+}
+
+.staffReassignment small{
+    color:#647773;
+    font-size:12px;
+}
+
+.staffReassignment select{
+    min-height:42px;
+    border:1px solid #CBD5D2;
+    border-radius:8px;
+    background:#FFFFFF;
+    padding:0 10px;
+    color:#173633;
+    font:inherit;
+}
+
+.staffRemovalActions{
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+    margin-top:22px;
+}
+
+.staffCancelButton{
+    border-color:#CBD5D2;
+    color:#526963;
+}
+
+.staffCancelButton:hover:not(:disabled){
+    background:#F4F7F6;
+}
+
+@media (max-width:650px){
+    .staffMain{
+        padding:32px 16px 48px;
+    }
+    .staffCard{
+        padding:22px 18px;
+    }
+    .staffFormGrid{
+        grid-template-columns:1fr;
+    }
+    .staffFullWidth{
+        grid-column:auto;
+    }
+    .staffAppointment{
+        grid-template-columns:1fr;
+        gap:10px;
+    }
+    .staffDoctorRow{
+        align-items:flex-start;
+        flex-direction:column;
+        padding:18px;
+    }
+    .staffReassignment{
+        grid-template-columns:1fr;
+    }
+    .staffRemovalActions{
+        flex-direction:column-reverse;
+    }
+    .staffRemovalActions button{
+        width:100%;
+    }
+}

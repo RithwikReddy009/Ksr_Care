@@ -1,0 +1,50 @@
+body{
+    background-color:#F4F8FB;
+}
+
+.body{
+    width:90%;
+    max-width:450px;
+    margin:60px auto;
+    padding:40px 30px;
+    background-color:#FFFFFF;
+    border-radius:16px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.1);
+    color:#1F2937;
+}
+
+.LoginForms{
+    width:260px;
+    padding:10px 14px;
+    font-size:15px;
+    border:1px solid #D1D5DB;
+    border-radius:10px;
+    outline:none;
+}
+
+.LoginForms:focus{
+    border-color:#0E7C86;
+}
+
+.formSubmit{
+    width:260px;
+    height:42px;
+    font-size:18px;
+    color:white;
+    background-color:#0E7C86;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.formSubmit:hover{
+    background-color:#0B646C;
+}
+
+.successLogin{
+    color:#15803D;
+}
+
+.FailLogin{
+    color:#DC2626;
+}

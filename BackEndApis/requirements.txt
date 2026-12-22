@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+SQLAlchemy
+mysql-connector-python
+PyJWT
+python-dotenv
+bcrypt
+alembic
+pytest
+httpx
+redis

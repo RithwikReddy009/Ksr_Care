@@ -1,6 +1,8 @@
 import "./doctorlist.css"
 import Given from "./utils/avatar.js"
-function Doctorgrids({name,speciality,city}){
+import {useNavigate} from "react-router"
+function Doctorgrids({id,name,speciality,city}){
+  const navigate=useNavigate()
 
   return(
       <>
@@ -23,7 +25,7 @@ function Doctorgrids({name,speciality,city}){
                <h3 className="info">{city}</h3>
 </div>
                <div className="slots">
-                       <button>View Slots➡</button>
+                       <button type="button" onClick={()=>navigate(`/doctors/${id}`)}>View Slots➡</button>
                    </div>
 
           </div>

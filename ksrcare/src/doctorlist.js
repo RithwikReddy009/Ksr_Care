@@ -1,14 +1,10 @@
 
 
-
+import {apiFetch} from "./utils/api.js"
 
 async function doctorlist(){
-    let res=await fetch("http://127.0.0.1:8000/doctors/getAlldoctors")
-    if (!res.ok){
-        throw new Error("UNABLE TO CONNECT API ")
-    }
-    let data=await res.json()
-    return data
+    let res=await apiFetch("/doctors/getAlldoctors")
+    return res
 }
 
 export  {doctorlist}

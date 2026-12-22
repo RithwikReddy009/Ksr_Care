@@ -7,7 +7,7 @@ def add_hashedpass(data,session):
     try:
         hasedpw=generate_hashedpassword(data.password_hash)
         data.password_hash=hasedpw
-        finaldata=users(**data.model_dump(),role="doctor")
+        finaldata=users(**data.model_dump(),role="patient")
         session.add(finaldata)
         session.flush()
         datax={"user_id":finaldata.id,"name":finaldata.Name}

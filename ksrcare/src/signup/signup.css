@@ -1,0 +1,43 @@
+.Maincenter{
+    width:70%;
+    max-width:450px;
+    margin:60px auto;
+    padding:40px 30px;
+    background-color:#FFFFFF;
+    border-radius:16px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.1);
+    color:#1F2937;
+}
+
+.inputs{
+    width:260px;
+    padding:10px 14px;
+    font-size:15px;
+    border:1px solid #D1D5DB;
+    border-radius:10px;
+    outline:none;
+}
+
+.inputs:focus{
+    border-color:#0E7C86;
+}
+
+.SubmitButton{
+    width:260px;
+    height:42px;
+    font-size:18px;
+    color:white;
+    background-color:#0E7C86;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.SubmitButton:hover{
+    background-color:#0B646C;
+}
+
+.userExistsmsg{
+    color:red;
+
+}

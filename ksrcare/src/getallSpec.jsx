@@ -4,7 +4,7 @@ function GetSpecialitype({speciality}){
 
 
     return (
-    <option>{speciality}</option>)
+    <option value={speciality}>{speciality}</option>)
 
 
 }
@@ -13,7 +13,7 @@ function GetSpecialitype({speciality}){
 function Getalllocations({location}){
     return (
 
-        <option>{location}</option>
+        <option value={location}>{location}</option>
 
     )
 }
