@@ -13,9 +13,11 @@ class Base(DeclarativeBase):
 
 class users(Base):
     __tablename__ ="users"
+    __table_args__=(UniqueConstraint("email",name="uq_users_email"),)
     id=Column(Integer,primary_key=True ,nullable=False)
     Name=Column(String(50),nullable=False)
     UserName=Column(String(60),nullable=False,unique=True)
+    email=Column(String(254),nullable=True)
     password_hash=Column(String(200),nullable=False)
     role=Column(Enum('patient','doctor','admin'),nullable=False)
 

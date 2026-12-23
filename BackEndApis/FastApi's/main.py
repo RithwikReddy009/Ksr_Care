@@ -28,8 +28,9 @@ environment=os.getenv("ENVIRONMENT","development")
 def seed_admin_account():
     admin_username=os.getenv("ADMIN_USERNAME")
     admin_password=os.getenv("ADMIN_PASSWORD")
-    if environment=="production" and (not admin_username or not admin_password):
-        raise RuntimeError("ADMIN_USERNAME and ADMIN_PASSWORD are required in production")
+    admin_email=os.getenv("ADMIN_EMAIL")
+    if environment=="production" and (not admin_username or not admin_password or not admin_email):
+        raise RuntimeError("ADMIN_USERNAME, ADMIN_EMAIL and ADMIN_PASSWORD are required in production")
     if not admin_username or not admin_password:
         return
     if len(admin_password)<12:
@@ -43,12 +44,18 @@ def seed_admin_account():
     try:
         existing=session.scalar(select(users).where(users.UserName==admin_username))
         if existing is None:
+            if not admin_email:
+                raise RuntimeError("ADMIN_EMAIL is required when seeding an admin account")
             session.add(users(
                 Name="Hospital Admin",
                 UserName=admin_username,
+                email=admin_email.strip().lower(),
                 password_hash=generate_hashedpassword(admin_password),
                 role="admin",
             ))
+            session.commit()
+        elif existing.email is None and admin_email:
+            existing.email=admin_email.strip().lower()
             session.commit()
     finally:
         session.close()
@@ -93,7 +100,10 @@ def seed_default_doctor_working_hours():
         session.close()
 allowed_origins=[
     origin.strip()
-    for origin in os.getenv("CORS_ORIGINS","http://localhost:5173").split(",")
+    for origin in os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173",
+    ).split(",")
     if origin.strip()
 ]
 app.add_middleware(

@@ -6,7 +6,7 @@ from .Security.JwtAuth import checkrole
 from ..get_session import get_session
 from .DefaultServiceClasses.ServiceClass import DefaultService,delete_doctors_byid
 from .Orms.Users import doctors
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, EmailStr, Field, field_validator
 from .Orms.Users import users, areas, doctor_areas, appointments, patients, working_hours
 from .Security.add_userswithsecurity import generate_hashedpassword
 from datetime import datetime, date, timedelta, time
@@ -24,6 +24,9 @@ class getDoctorsModel(BaseModel):
     specialty:str
     is_active:bool
     location:str
+
+class getDoctorsAdminModel(getDoctorsModel):
+    email:EmailStr | None
 
 class addDoctorModels(BaseModel):
     user_id:int
@@ -63,9 +66,23 @@ def seed_default_working_hours(session,doctor_id):
 def getAlldoctors(session=Depends(get_session)):
     return session.query(doctors).filter(doctors.is_active==True).all()
 
-@doctorRouter.get("/getAlldoctorsAdmin",response_model=list[getDoctorsModel],dependencies=[Depends(checkrole("admin"))])
+@doctorRouter.get("/getAlldoctorsAdmin",response_model=list[getDoctorsAdminModel],dependencies=[Depends(checkrole("admin"))])
 def get_all_doctors_admin(session=Depends(get_session)):
-    return doctorClass.get_data(session=session)
+    rows=session.execute(
+        select(doctors,users.email).join(users,users.id==doctors.user_id)
+    ).all()
+    return [
+        {
+            "id":doctor.id,
+            "user_id":doctor.user_id,
+            "name":doctor.name,
+            "specialty":doctor.specialty,
+            "is_active":doctor.is_active,
+            "location":doctor.location,
+            "email":email,
+        }
+        for doctor,email in rows
+    ]
 
 @doctorRouter.post("/createdoctor",dependencies=[Depends(checkrole("admin"))])
 def create_doctor(data:addDoctorModels,session=Depends(get_session)):
@@ -111,18 +128,29 @@ class OnboardDoctorModel(BaseModel):
     location:str=Field(min_length=2,max_length=60)
     areas:list[str]=Field(default_factory=list,max_length=20)
     username:str=Field(min_length=3,max_length=60)
+    email:EmailStr
     password:str=Field(min_length=12,max_length=128)
+
+    @field_validator("email")
+    @classmethod
+    def normalize_email(cls,value):
+        return str(value).strip().lower()
 
 
 @doctorRouter.post("/onboard",status_code=201,dependencies=[Depends(checkrole("admin"))])
 def onboard_doctor(data:OnboardDoctorModel,session=Depends(get_session)):
-    existing=session.scalar(select(users.id).where(users.UserName==data.username))
+    existing=session.scalar(
+        select(users.id).where(
+            (users.UserName==data.username)|(users.email==data.email)
+        )
+    )
     if existing is not None:
         raise HTTPException(409,"USERNAME ALREADY EXISTS")
     try:
         account=users(
             Name=data.name,
             UserName=data.username,
+            email=str(data.email),
             password_hash=generate_hashedpassword(data.password),
             role="doctor",
         )

@@ -32,6 +32,7 @@ function AdminOnboardDoctor(){
                     location:values.location.trim(),
                     areas,
                     username:values.username.trim(),
+                    email:values.email.trim(),
                     password:values.password,
                 }),
             })
@@ -71,6 +72,10 @@ function AdminOnboardDoctor(){
                             <label>
                                 <span>Doctor username</span>
                                 <input name="username" required minLength="3" maxLength="60" autoComplete="off"/>
+                            </label>
+                            <label>
+                                <span>Doctor email</span>
+                                <input name="email" type="email" required maxLength="254" autoComplete="email"/>
                             </label>
                             <label className="staffFullWidth">
                                 <span>Temporary password</span>
@@ -231,6 +236,7 @@ function AdminDoctors(){
                                     </span>
                                 </div>
                                 <p>{doctor.specialty} <span aria-hidden="true">·</span> {doctor.location}</p>
+                                {doctor.email?<small className="staffDoctorEmail">{doctor.email}</small>:null}
                                 <small>Profile ID: {doctor.id}</small>
                             </div>
                             {doctor.is_active

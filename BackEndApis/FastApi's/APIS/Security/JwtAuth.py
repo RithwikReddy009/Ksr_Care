@@ -2,7 +2,7 @@ import jwt
 from datetime import datetime, timezone, timedelta
 import os
 from dotenv import load_dotenv
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr
 from sqlalchemy import select
 
 from ..Orms.Users import users
@@ -66,6 +66,8 @@ class AuthStandardsResponseModelLogin(BaseModel):
     token_type:str="bearer"
     expires_in:int
     role:str
+    username:str
+    email:EmailStr | None
 
 
 

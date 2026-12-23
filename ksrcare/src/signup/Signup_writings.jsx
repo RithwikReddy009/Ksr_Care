@@ -27,13 +27,15 @@ function SignupForms(){
                             <input id="signup-name" type="text" name="name" placeholder="Your full name" required minLength="2"/>
                             <label htmlFor="signup-username">Username</label>
                             <input id="signup-username" type="text" name="username" placeholder="Choose a username" required minLength="3" autoComplete="username"/>
+                            <label htmlFor="signup-email">Email</label>
+                            <input id="signup-email" type="email" name="email" placeholder="you@example.com" required maxLength="254" autoComplete="email"/>
                             <label htmlFor="signup-password">Password</label>
                             <input id="signup-password" type="password" name="password" placeholder="At least 8 characters" required minLength="8" autoComplete="new-password"/>
                             <button className="authSubmit" type="submit">Create account</button>
                             <h3 className="authError userExistsmsg"></h3>
                         </form>
                         <p className="authSwitch">Already have an account? <Link to="/loginpage">Sign in</Link></p>
-                    </>:<div className="signupSuccess"><div className="successIcon">✓</div><p className="authEyebrow">ACCOUNT CREATED</p><h2>Your account is ready</h2><p>You can now sign in and book an appointment.</p><Link className="authSubmit" to="/loginpage">Sign in</Link></div>}
+                    </>:<div className="signupSuccess"><div className="successIcon">✓</div><p className="authEyebrow">ACCOUNT CREATED</p><h2>Your account is ready</h2><p>Sign in with your username or email to book appointments.</p><Link className="authSubmit" to="/loginpage">Sign in</Link></div>}
                 </div>
             </section>
         </main>

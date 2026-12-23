@@ -23,7 +23,12 @@ def test_root_and_security_headers():
 def test_signup_rejects_short_password():
     response=client.post(
         "/login/sign_up",
-        json={"Name":"Test Patient","UserName":"test_patient","password_hash":"short"},
+        json={
+            "Name":"Test Patient",
+            "UserName":"test_patient",
+            "email":"test_patient@example.com",
+            "password_hash":"short",
+        },
     )
     assert response.status_code==422
     assert response.json()["detail"]=="INVALID REQUEST"
@@ -37,6 +42,106 @@ def test_login_rejects_short_credentials():
     assert response.status_code==422
     assert response.json()["detail"]=="INVALID REQUEST"
 
+
+def test_login_accepts_email_identifier_and_legacy_username_field():
+    login_module=importlib.import_module(
+        "BackEndApis.FastApi"+chr(39)+"s.APIS.Security.loginRouter"
+    )
+    email_login=login_module.LoginPage.model_validate({
+        "identifier":"Patient@Example.com",
+        "password":"long-enough-password",
+    })
+    legacy_login=login_module.LoginPage.model_validate({
+        "username":"patient_user",
+        "password":"long-enough-password",
+    })
+
+    assert email_login.identifier=="Patient@Example.com"
+    assert legacy_login.identifier=="patient_user"
+
+
+def test_signup_email_is_normalized_and_validated():
+    response_models=importlib.import_module(
+        "BackEndApis.FastApi"+chr(39)+"s.APIS.ResponseModel.ReponseModel"
+    )
+    signup=response_models.add_users_models.model_validate({
+        "Name":"Test Patient",
+        "UserName":"test_patient",
+        "email":" Test.Patient@Example.com ",
+        "password_hash":"long-enough-password",
+    })
+
+    assert signup.email=="test.patient@example.com"
+
+
+def test_login_looks_up_email_case_insensitively():
+    service_module=importlib.import_module(
+        "BackEndApis.FastApi"+chr(39)+"s.APIS.DefaultServiceClasses.ServiceClass"
+    )
+    security_module=importlib.import_module(
+        "BackEndApis.FastApi"+chr(39)+"s.APIS.Security.authprotection1"
+    )
+    account=SimpleNamespace(
+        UserName="doctor_user",
+        email="doctor@example.com",
+        password_hash=security_module.generate_hashedpassword("correct-password"),
+        role="doctor",
+    )
+
+    class FakeSession:
+        def scalar(self,statement):
+            return account
+
+    result=service_module.login_correctOrnot(
+        "DOCTOR@EXAMPLE.COM",
+        "correct-password",
+        FakeSession(),
+    )
+
+    assert result is account
+
+
+def test_admin_doctor_profile_response_includes_email():
+    doctor_module=importlib.import_module(
+        "BackEndApis.FastApi"+chr(39)+"s.APIS.DoctorApis"
+    )
+    doctor=SimpleNamespace(
+        id=4,
+        user_id=9,
+        name="Doctor Example",
+        specialty="Cardiology",
+        is_active=True,
+        location="Main clinic",
+    )
+
+    class FakeResult:
+        def all(self):
+            return [(doctor,"doctor@example.com")]
+
+    class FakeSession:
+        def execute(self,statement):
+            return FakeResult()
+
+    result=doctor_module.get_all_doctors_admin(FakeSession())
+    validated=doctor_module.getDoctorsAdminModel.model_validate(result[0])
+
+    assert validated.email=="doctor@example.com"
+
+
+def test_login_response_includes_email_and_canonical_username():
+    jwt_module=importlib.import_module(
+        "BackEndApis.FastApi"+chr(39)+"s.APIS.Security.JwtAuth"
+    )
+    response=jwt_module.AuthStandardsResponseModelLogin(
+        access_token="test-token",
+        expires_in=1800,
+        role="patient",
+        username="patient_user",
+        email="patient@example.com",
+    )
+
+    assert response.username=="patient_user"
+    assert response.email=="patient@example.com"
 
 def test_jwt_requires_valid_signature_and_claims():
     jwt_module=importlib.import_module("BackEndApis.FastApi"+chr(39)+"s.APIS.Security.JwtAuth")

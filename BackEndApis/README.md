@@ -34,6 +34,7 @@ Do not use `Base.metadata.create_all()` for deployed schema changes.
 - Restrict MySQL network access to the backend hosts.
 - Set `REDIS_URL` when running more than one API instance so login lockouts are shared across instances.
 - Set `ADMIN_USERNAME` and `ADMIN_PASSWORD` before first production startup. The account is created once and never overwritten.
+- Set `ADMIN_EMAIL` as well when seeding an administrator account. Patients and onboarded doctors provide an email and can sign in with either username or email.
 
 ## Tests
 

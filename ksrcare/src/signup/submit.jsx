@@ -4,12 +4,12 @@ async function SubmitHandleSignup(e,setStatus){
 
     e.preventDefault()
     const form=new FormData(e.target)
-    console.log(form)
     let name=form.get("name")
     let username=form.get("username")
+    let email=form.get("email")
     let password=form.get("password")
     try{
-      await APIfetch(name,username,password)
+      await APIfetch(name,username,email,password)
         setStatus(true)
     }
     catch(err){

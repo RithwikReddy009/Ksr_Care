@@ -1,7 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
 from datetime import datetime, timedelta
-from pydantic import BaseModel, Field
-from sqlalchemy import select
+from pydantic import AliasChoices, BaseModel, Field, field_validator
 from threading import Lock
 import os
 from ..DefaultServiceClasses.ServiceClass import login_correctOrnot
@@ -9,10 +8,18 @@ from ...get_session import get_session
 from ..ResponseModel.ReponseModel import add_users_models
 from .JwtAuth import generate_token,AuthStandardsResponseModelLogin
 from .add_userswithsecurity import add_hashedpass
-from ..Orms.Users import users
 class LoginPage(BaseModel):
-    username:str=Field(min_length=3,max_length=60)
+    identifier:str=Field(
+        min_length=3,
+        max_length=254,
+        validation_alias=AliasChoices("identifier","username"),
+    )
     password:str=Field(min_length=8,max_length=128)
+
+    @field_validator("identifier")
+    @classmethod
+    def normalize_identifier(cls,value):
+        return value.strip()
 
 login_attempts={}
 login_attempts_lock=Lock()
@@ -88,19 +95,20 @@ loginRouter=APIRouter(tags=["Login"],prefix="/login")
 
 @loginRouter.post("/login",response_model=AuthStandardsResponseModelLogin)
 def login(login:LoginPage,session=Depends(get_session)):
-    if login_is_locked(login.username):
+    if login_is_locked(login.identifier):
         raise HTTPException(429,"TOO MANY LOGIN ATTEMPTS. TRY AGAIN LATER")
     try:
-        if login_correctOrnot(login.username,login.password,session=session):
-            record_successful_login(login.username)
-            role=session.scalar(select(users.role).where(users.UserName==login.username))
-            return AuthStandardsResponseModelLogin(
-                access_token=generate_token(username=login.username,role=role),
-                expires_in=30*60,
-                role=role
-            )
+        account=login_correctOrnot(login.identifier,login.password,session=session)
+        record_successful_login(login.identifier)
+        return AuthStandardsResponseModelLogin(
+            access_token=generate_token(username=account.UserName,role=account.role),
+            expires_in=30*60,
+            role=account.role,
+            username=account.UserName,
+            email=account.email,
+        )
     except HTTPException:
-        record_failed_login(login.username)
+        record_failed_login(login.identifier)
         raise HTTPException(401,"INVALID USERNAME OR PASSWORD")
 
 @loginRouter.post("/sign_up",status_code=201)

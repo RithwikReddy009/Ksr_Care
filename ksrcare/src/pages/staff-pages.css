@@ -256,6 +256,13 @@
     font-size:12px;
 }
 
+.staffDoctorEmail{
+    display:block;
+    margin-bottom:5px;
+    color:#526963;
+    font-size:13px;
+}
+
 .staffDeactivateButton,
 .staffActivateButton,
 .staffCancelButton{

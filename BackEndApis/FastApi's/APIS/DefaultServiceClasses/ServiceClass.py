@@ -1,6 +1,6 @@
 import sqlalchemy
 from fastapi import HTTPException, Depends
-from sqlalchemy import  select
+from sqlalchemy import  func,or_,select
 
 from ..Security.JwtAuth import get_cur_user
 from ..Security.authprotection1 import verifiypassword
@@ -69,16 +69,21 @@ class DefaultService():
     #AUTH Service Class
 
 def login_correctOrnot(usernamee,passwordrn,session):
-    statement=select(users.password_hash).where(users.UserName==usernamee)
-    password=session.execute(statement).scalar_one_or_none()
-    if password is None:
-        raise HTTPException(401,"INVAILD USERNAME OR PASSWORD")
-    else:
-        confo=verifiypassword(current_pass=passwordrn,hashedPassword=password)
-        if confo:
-            return True
-        else:
-            raise HTTPException(401,"INVAILD USERNAME OR PASSWORD")
+    identifier=usernamee.strip().lower()
+    account=session.scalar(
+        select(users).where(
+            or_(
+                func.lower(users.UserName)==identifier,
+                func.lower(users.email)==identifier,
+            )
+        )
+    )
+    if account is None or not verifiypassword(
+        current_pass=passwordrn,
+        hashedPassword=account.password_hash,
+    ):
+        raise HTTPException(401,"INVALID USERNAME OR PASSWORD")
+    return account
 
 
 

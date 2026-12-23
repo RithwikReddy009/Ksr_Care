@@ -68,8 +68,8 @@ function MainPage({role="patient"}){
                     <h2>{portal.title}</h2>
                     <p className="authDescription">{portal.description}</p>
                     <form onSubmit={(e)=>SubmitHandler(e,setStatus,navigation,role)} autoComplete="on">
-                        <label htmlFor="login-username">Username</label>
-                        <input id="login-username" type="text" name="username" placeholder="Enter your username" required minLength="3" autoComplete="username"/>
+                        <label htmlFor="login-identifier">Email or username</label>
+                        <input id="login-identifier" type="text" name="identifier" placeholder="Enter your email or username" required minLength="3" maxLength="254" autoComplete="username"/>
                         <label htmlFor="login-password">Password</label>
                         <input id="login-password" type="password" name="password" placeholder="Enter your password" required minLength="8" autoComplete="current-password"/>
                         {status==="fail"?<p className="authError" role="alert">Invalid username or password.</p>:null}

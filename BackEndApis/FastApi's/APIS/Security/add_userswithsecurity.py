@@ -7,6 +7,7 @@ def add_hashedpass(data,session):
     try:
         hasedpw=generate_hashedpassword(data.password_hash)
         data.password_hash=hasedpw
+        data.email=str(data.email).strip().lower()
         finaldata=users(**data.model_dump(),role="patient")
         session.add(finaldata)
         session.flush()
@@ -17,7 +18,7 @@ def add_hashedpass(data,session):
         return "ADDED SUCCESSFULLY"
     except IntegrityError:
         session.rollback()
-        raise HTTPException(409,detail="USER NAME ALREADY EXISTS")
+        raise HTTPException(409,detail="USERNAME OR EMAIL ALREADY EXISTS")
     except Exception as e:
         session.rollback()
         raise HTTPException(500,detail="COULD NOT CREATE ACC")
